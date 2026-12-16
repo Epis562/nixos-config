@@ -8,8 +8,8 @@
 
       home.packages = with pkgs; [
         vscode
-        jetbrains.idea
-        jetbrains.webstorm
+        intellij-idea
+        webstorm
         kdePackages.kate
       ];
     };
