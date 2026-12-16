@@ -13,6 +13,7 @@
         amd-gpu
         gaming
         streaming
+        iriun
         video-editing
         docker
         flatpak
