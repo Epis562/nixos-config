@@ -10,6 +10,7 @@
       niri
       gaming
       laptop
+      photocraft
       docker
       flatpak
       spellcheck

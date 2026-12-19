@@ -15,6 +15,7 @@
         streaming
         iriun
         video-editing
+        photocraft
         docker
         flatpak
         spellcheck
