@@ -9,11 +9,6 @@
       extra-trusted-public-keys = [
         "epis-nixos.cachix.org-1:zcfCaozdI0PhMes7xG+opvzugz6W6FJz645p3O5b7YE="
       ];
-      # The cache is private (it holds unfree builds). Each machine needs a
-      # Cachix read token, kept out of the repo and the store, in a root-only
-      # file containing: `machine epis-nixos.cachix.org password <token>`.
-      # Without it, Nix warns and builds what it can't download.
-      netrc-file = "/etc/nix/netrc";
     };
 
     system.autoUpgrade = {

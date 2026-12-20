@@ -37,5 +37,10 @@
         platformTheme.name = "kde";
         style.name = "breeze";
       };
+
+      # The KDE platform theme reads its colours from kdeglobals; without a
+      # Plasma session to write them, Breeze Dark's scheme file is used as-is.
+      xdg.configFile."kdeglobals".source =
+        "${pkgs.kdePackages.breeze}/share/color-schemes/BreezeDark.colors";
     };
 }
