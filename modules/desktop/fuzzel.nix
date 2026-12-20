@@ -1,6 +1,6 @@
 {
   flake.modules.homeManager.fuzzel =
-    { config, ... }:
+    { config, lib, ... }:
     let
       p = config.palette;
     in
@@ -8,9 +8,10 @@
       programs.fuzzel = {
         enable = true;
         settings = {
+          # mkDefault so hosts can override them (hosts/desktop/home.nix).
           main = {
-            font = "JetBrainsMono Nerd Font:size=12";
-            lines = 8;
+            font = lib.mkDefault "JetBrainsMono Nerd Font:size=12";
+            lines = lib.mkDefault 8;
             auto-select = true;
           };
           colors = {

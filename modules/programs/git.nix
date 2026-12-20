@@ -2,16 +2,11 @@
   flake.modules.homeManager.git =
     { config, ... }:
     {
+      # The identity (user.name/email) is set per user, in users/<name>.nix.
+      # The editor is $EDITOR (nvim, see neovim.nix).
       programs.git = {
         enable = true;
-        settings = {
-          user = {
-            name = "epis";
-            email = "jesaispas2006@gmail.com";
-          };
-          init.defaultBranch = "main";
-          core.editor = "nvim -f";
-        };
+        settings.init.defaultBranch = "main";
       };
 
       # Also registers `gh auth git-credential` as git's credential helper.

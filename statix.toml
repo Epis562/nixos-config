@@ -1,0 +1,3 @@
+# Dotted keys (`flake.modules.nixos.a = ...; flake.modules.homeManager.a = ...;`)
+# are the house style for dendritic modules, not a mistake.
+disabled = [ "repeated_keys" ]

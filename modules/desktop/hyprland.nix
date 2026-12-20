@@ -11,9 +11,12 @@
       xwayland.enable = true;
     };
 
-    # The common gnome;gtk default from `desktop` would otherwise win, and the
-    # GNOME portal can only screencast under GNOME Shell.
-    xdg.portal.config.hyprland.default = [ "hyprland" "gtk" ];
+    # The hyprland portal (screencast, screenshots) is added by
+    # programs.hyprland; GTK handles the rest.
+    xdg.portal.config.hyprland.default = [
+      "hyprland"
+      "gtk"
+    ];
 
     # Virtio GPUs have no usable hardware cursor.
     virtualisation.vmVariant.home-manager.sharedModules = [
@@ -35,6 +38,9 @@
     {
       home.packages = [ pkgs.grimblast ];
 
+      # Apps started from the launcher also get their own UWSM scope.
+      programs.fuzzel.settings.main.launch-prefix = "uwsm app --";
+
       wayland.windowManager.hyprland = {
         enable = true;
         # Both come from the NixOS module.
@@ -51,8 +57,10 @@
           hl.env("XCURSOR_THEME", "${config.home.pointerCursor.name}")
           hl.env("XCURSOR_SIZE",  "${toString config.home.pointerCursor.size}")
 
+          -- Under UWSM, apps are started with `uwsm app --` so each one gets its
+          -- own systemd scope instead of living in Hyprland's.
           hl.on("hyprland.start", function()
-              hl.exec_cmd("noctalia")
+              hl.exec_cmd("uwsm app -- noctalia")
           end)
 
           hl.config({
@@ -116,7 +124,8 @@
           })
 
           hl.bind(mainMod .. " + Q",         hl.dsp.window.close())
-          hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exit())
+          -- `uwsm stop` tears the whole session down cleanly.
+          hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd("uwsm stop"))
           hl.bind(mainMod .. " + F",         hl.dsp.window.fullscreen({ mode = "maximized" }))
           hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
           hl.bind(mainMod .. " + V",         hl.dsp.window.float({ action = "toggle" }))
@@ -125,9 +134,9 @@
           hl.bind(mainMod .. " + L",         hl.dsp.exec_cmd("noctalia msg session lock"))
 
           hl.bind(mainMod .. " + SPACE",  hl.dsp.exec_cmd("fuzzel"))
-          hl.bind(mainMod .. " + B",      hl.dsp.exec_cmd("firefox"))
-          hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd("alacritty"))
-          hl.bind(mainMod .. " + E",      hl.dsp.exec_cmd("nautilus"))
+          hl.bind(mainMod .. " + B",      hl.dsp.exec_cmd("uwsm app -- firefox"))
+          hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd("uwsm app -- alacritty"))
+          hl.bind(mainMod .. " + E",      hl.dsp.exec_cmd("uwsm app -- nautilus"))
 
           hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("grimblast --notify copysave area"))
 

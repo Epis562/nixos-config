@@ -15,8 +15,8 @@ jobs:
     outputs:
       pr: ${{ steps.update.outputs.pull-request-number }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: DeterminateSystems/nix-installer-action@v23
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
       - id: update
         uses: DeterminateSystems/update-flake-lock@v29
 

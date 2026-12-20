@@ -16,6 +16,7 @@
         iriun
         video-editing
         photocraft
+        sayodevice
         docker
         flatpak
         spellcheck
@@ -33,6 +34,10 @@
       # S3 (deep) sleep never wakes on this AM4 board (even by RTC timer),
       # so use s2idle (modern standby) for suspend instead.
       boot.kernelParams = [ "mem_sleep_default=s2idle" ];
+
+      # No swap partition; compressed RAM swap guards against OOM during
+      # heavy builds and video editing.
+      zramSwap.enable = true;
 
       system.stateVersion = "26.11";
     };

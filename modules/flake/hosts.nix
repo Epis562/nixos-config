@@ -1,4 +1,9 @@
-{ lib, config, inputs, ... }:
+{
+  lib,
+  config,
+  inputs,
+  ...
+}:
 
 # Hosts are declared as `configurations.nixos.<hostname>.module` and turned
 # into `nixosConfigurations.<hostname>` here. `nix flake check` builds them all,
@@ -16,7 +21,8 @@
   };
 
   config.flake.nixosConfigurations = lib.mapAttrs (
-    name: { module }:
+    name:
+    { module }:
     inputs.nixpkgs.lib.nixosSystem {
       modules = [
         module
@@ -28,10 +34,14 @@
   config.perSystem =
     { system, ... }:
     let
-      hosts = lib.filterAttrs (_: nixos: nixos.pkgs.stdenv.hostPlatform.system == system) config.flake.nixosConfigurations;
+      hosts = lib.filterAttrs (
+        _: nixos: nixos.pkgs.stdenv.hostPlatform.system == system
+      ) config.flake.nixosConfigurations;
     in
     {
-      checks = lib.mapAttrs' (name: nixos: lib.nameValuePair "nixos-${name}" nixos.config.system.build.toplevel) hosts;
+      checks = lib.mapAttrs' (
+        name: nixos: lib.nameValuePair "nixos-${name}" nixos.config.system.build.toplevel
+      ) hosts;
 
       apps = lib.mapAttrs' (
         name: nixos:

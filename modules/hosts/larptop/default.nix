@@ -11,6 +11,7 @@
       gaming
       laptop
       photocraft
+      sayodevice
       docker
       flatpak
       spellcheck
@@ -21,6 +22,9 @@
       mauve
       larptop
     ];
+
+    # Start dockerd on first use instead of at boot, to save battery.
+    virtualisation.docker.enableOnBoot = false;
 
     system.stateVersion = "26.05";
   };

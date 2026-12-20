@@ -8,7 +8,13 @@
 
       users.users.mrepis = {
         isNormalUser = true;
-        extraGroups = [ "wheel" "networkmanager" "video" "input" "docker" ];
+        extraGroups = [
+          "wheel"
+          "networkmanager"
+          "video"
+          "input"
+          "docker"
+        ];
         shell = pkgs.zsh;
       };
 
@@ -27,6 +33,11 @@
       dev
       apps
     ];
+
+    programs.git.settings.user = {
+      name = "epis";
+      email = "jesaispas2006@gmail.com";
+    };
 
     home.username = "mrepis";
     home.homeDirectory = "/home/mrepis";

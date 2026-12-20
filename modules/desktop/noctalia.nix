@@ -4,12 +4,17 @@
   flake.modules.nixos.noctalia = {
     nix.settings = {
       extra-substituters = [ "https://noctalia.cachix.org" ];
-      extra-trusted-public-keys = [ "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" ];
+      extra-trusted-public-keys = [
+        "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+      ];
     };
   };
 
   flake.modules.homeManager.noctalia =
-    { pkgs, ... }:
+    { config, pkgs, ... }:
+    let
+      walls = "${config.home.homeDirectory}/walls";
+    in
     {
       imports = [ inputs.noctalia.homeModules.default ];
 
@@ -91,8 +96,8 @@
           lockscreen.transition = [ "honeycomb" ];
 
           wallpaper = {
-            directory = "/home/mrepis/walls";
-            default.path = "/home/mrepis/walls/wallhaven-e8wdxl.png";
+            directory = walls;
+            default.path = "${walls}/wallhaven-e8wdxl.png";
           };
 
           theme = {

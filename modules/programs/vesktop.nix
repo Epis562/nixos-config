@@ -5,7 +5,7 @@
   # Enable it once in Vencord → Plugins; the setting persists in ~/.config/vesktop.
   # Also bakes in the MuteOwnStreamAudio userplugin (on by default), which stops
   # Discord from playing your own stream's audio back to you on (un)deafen.
-  flake.modules.homeManager.apps =
+  flake.modules.homeManager.vesktop =
     { pkgs, ... }:
     let
       vencord = pkgs.vencord.overrideAttrs (old: {

@@ -1,6 +1,11 @@
 {
   flake.modules.nixos.greetd =
-    { config, lib, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     {
       # Set by the compositor module (niri, hyprland, ...).
       options.greetd.session = lib.mkOption {
@@ -13,7 +18,7 @@
           enable = true;
           settings = {
             default_session = {
-              command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --remember-session --cmd ${lib.escapeShellArg config.greetd.session}";
+              command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --cmd ${lib.escapeShellArg config.greetd.session}";
               user = "greeter";
             };
           };

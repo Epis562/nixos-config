@@ -17,10 +17,15 @@
       ];
 
       nix.settings = {
-        experimental-features = [ "nix-command" "flakes" ];
+        experimental-features = [
+          "nix-command"
+          "flakes"
+        ];
         auto-optimise-store = true;
       };
       nixpkgs.config.allowUnfree = true;
+      # pkgs.<name> for the packages in packages/.
+      nixpkgs.overlays = [ config.flake.overlays.default ];
 
       nix.gc = {
         automatic = true;

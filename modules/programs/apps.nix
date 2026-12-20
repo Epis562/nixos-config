@@ -1,7 +1,11 @@
+{ config, ... }:
+
 {
   flake.modules.homeManager.apps =
     { pkgs, ... }:
     {
+      imports = [ config.flake.modules.homeManager.vesktop ];
+
       home.packages = with pkgs; [
         # Firefox 162 locked browser.nova.enabled; AutoConfig (mozilla.cfg,
         # written by the wrapper's extraPrefs) unlocks it and pins the old UI.

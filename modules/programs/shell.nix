@@ -7,12 +7,24 @@
   };
 
   flake.modules.homeManager.shell =
-    { config, lib, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       p = config.palette;
       prompt = map (c: "%{%F{${toString c}}%}") p.prompt;
       # "cba6f7" -> "38;2;203;166;247"
-      rgb = hex: "38;2;" + lib.concatMapStringsSep ";" (i: toString (lib.fromHexString (builtins.substring i 2 hex))) [ 0 2 4 ];
+      rgb =
+        hex:
+        "38;2;"
+        + lib.concatMapStringsSep ";" (i: toString (lib.fromHexString (builtins.substring i 2 hex))) [
+          0
+          2
+          4
+        ];
     in
     {
       imports = [ inputs.nix-index-database.homeModules.nix-index ];
@@ -40,12 +52,19 @@
         syntaxHighlighting.enable = true;
 
         initContent = ''
-          export PS1="${builtins.elemAt prompt 0}%n${builtins.elemAt prompt 1}@${builtins.elemAt prompt 2}%m ${builtins.elemAt prompt 3}%1~ %{%f%}$ "
-          fastfetch
+          PROMPT="${builtins.elemAt prompt 0}%n${builtins.elemAt prompt 1}@${builtins.elemAt prompt 2}%m ${builtins.elemAt prompt 3}%1~ %{%f%}$ "
+
+          # Only in shells opened directly by the terminal, not in nested
+          # shells or the terminals inside nvim and IDEs.
+          if [[ "$(</proc/$PPID/comm)" == alacritty ]]; then
+            fastfetch
+          fi
         '';
 
         oh-my-zsh = {
           enable = true;
+          # Its left prompt is replaced by PROMPT above; it's kept for its
+          # right-side prompt (git branch and status).
           theme = "alanpeabody";
           plugins = [
             "git"
@@ -58,7 +77,8 @@
           ls = "lsd -l";
           lst = "lsd -l --tree";
           cat = "bat";
-          nrsw = "sudo nixos-rebuild switch --flake .#$(hostname)";
+          # Picks the config named after the hostname.
+          nrsw = "sudo nixos-rebuild switch --flake ${config.home.homeDirectory}/nixos-config";
         };
       };
 
@@ -79,14 +99,38 @@
             separator = rgb p.secondary;
           };
           modules = [
-            { type = "os"; key = "OS"; }
-            { type = "kernel"; key = "Kernel"; }
-            { type = "uptime"; key = "Uptime"; }
-            { type = "shell"; key = "Shell"; }
-            { type = "memory"; key = "Memory"; }
-            { type = "swap"; key = "Swap"; }
-            { type = "disk"; key = "Disk"; }
-            { type = "battery"; key = "Battery"; }
+            {
+              type = "os";
+              key = "OS";
+            }
+            {
+              type = "kernel";
+              key = "Kernel";
+            }
+            {
+              type = "uptime";
+              key = "Uptime";
+            }
+            {
+              type = "shell";
+              key = "Shell";
+            }
+            {
+              type = "memory";
+              key = "Memory";
+            }
+            {
+              type = "swap";
+              key = "Swap";
+            }
+            {
+              type = "disk";
+              key = "Disk";
+            }
+            {
+              type = "battery";
+              key = "Battery";
+            }
           ];
         };
       };

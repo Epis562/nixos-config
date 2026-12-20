@@ -16,7 +16,6 @@
       home-manager.sharedModules = [ config.flake.modules.homeManager.desktop ];
 
       hardware.bluetooth.enable = true;
-      hardware.graphics.enable32Bit = true;
       services.gvfs.enable = true;
 
       fonts.packages = with pkgs; [
@@ -31,13 +30,12 @@
         wlr-randr
       ];
 
+      # GTK as the fallback portal; each compositor module adds its own
+      # (gnome for niri, hyprland for Hyprland) and the routing for it.
       xdg.portal = {
         enable = true;
-        extraPortals = [
-          pkgs.xdg-desktop-portal-gnome
-          pkgs.xdg-desktop-portal-gtk
-        ];
-        config.common.default = [ "gnome" "gtk" ];
+        extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+        config.common.default = [ "gtk" ];
       };
     };
 

@@ -16,15 +16,20 @@
         };
       };
 
+      # Latest LTS JDK; also sets JAVA_HOME for Maven and the IDEs.
+      programs.java = {
+        enable = true;
+        package = pkgs.jdk25;
+      };
+
       home.packages = with pkgs; [
         python3
-        jetbrains.jdk
         maven
         gcc
-        elmPackages.nodejs
+        nodejs
         antigravity-cli
         claude-code
-	opencode
+        opencode
         inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.claude-desktop-fhs
       ];
     };

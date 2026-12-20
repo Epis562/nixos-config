@@ -1,0 +1,26 @@
+name: lint
+
+# Formatting (nix fmt) and Nix lints. The generated hardware configs are
+# skipped, see modules/flake/formatter.nix.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+      - name: Formatting
+        run: nix fmt -- --ci
+      - name: statix
+        run: nix run --inputs-from . nixpkgs#statix -- check . --ignore 'modules/hosts/*/_hardware-configuration.nix'
+      - name: deadnix
+        run: nix run --inputs-from . nixpkgs#deadnix -- --fail --exclude modules/hosts/*/_hardware-configuration.nix -- .

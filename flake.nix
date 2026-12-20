@@ -1,5 +1,5 @@
 {
-  description = "NixOS + Niri + Noctalia Shell Multi-Host (dendritic)";
+  description = "NixOS + Niri/Hyprland + Noctalia Shell Multi-Host (dendritic)";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -16,9 +16,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    noctalia = {
-      url = "github:noctalia-dev/noctalia/cachix";
-    };
+    # Deliberately not following our nixpkgs: the `cachix` branch is built
+    # against its own lock, so this keeps hits on noctalia.cachix.org.
+    noctalia.url = "github:noctalia-dev/noctalia/cachix";
 
     # Declarative Flatpak remotes/packages (services.flatpak.packages).
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";

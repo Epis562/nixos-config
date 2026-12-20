@@ -5,12 +5,14 @@
       environment.systemPackages = with pkgs; [
         hunspell
         hunspellDicts.fr-moderne
+        hunspellDicts.en_US
         aspell
         aspellDicts.fr
+        aspellDicts.en
       ];
 
-      environment.variables = {
-        DICPATH = "${pkgs.hunspellDicts.fr-moderne}/share/hunspell";
-      };
+      # One directory with every installed hunspell dictionary.
+      environment.pathsToLink = [ "/share/hunspell" ];
+      environment.variables.DICPATH = "/run/current-system/sw/share/hunspell";
     };
 }

@@ -1,6 +1,4 @@
 # Streaming and recording.
-{ config, ... }:
-
 {
   flake.modules.nixos.streaming =
     { pkgs, ... }:
@@ -16,7 +14,6 @@
           wlrobs
           obs-pipewire-audio-capture
           obs-vkcapture
-          obs-vaapi
           obs-backgroundremoval
         ];
       };
