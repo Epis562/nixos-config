@@ -17,6 +17,20 @@ function dispatchToWindows(js: string) {
     }
 }
 
+// Toggles self-deafen only when Discord isn't already in the wanted state.
+function setDeafened(want: boolean) {
+    dispatchToWindows(`
+        (() => {
+            try {
+                const store = Vencord.Webpack.findByProps("isSelfDeaf");
+                if (!!store?.isSelfDeaf?.() === ${want}) return;
+            } catch (e) {}
+            Vencord.Webpack.Common.FluxDispatcher.dispatch({ type: "AUDIO_TOGGLE_SELF_DEAF" });
+            console.log("[GDAutoDeafen] ${want ? "Deafened" : "Undeafened"}");
+        })()
+    `);
+}
+
 function startServer() {
     if (server) {
         console.log("[GDAutoDeafen] Server already running");
@@ -27,33 +41,13 @@ function startServer() {
         console.log("[GDAutoDeafen] Client connected from", socket.remoteAddress);
 
         socket.on("data", (data: Buffer) => {
-            const message = data.toString().trim();
-            console.log("[GDAutoDeafen] Received:", message);
+            // Several commands can arrive in one chunk ("deafen\nundeafen"),
+            // so handle each whitespace-separated word in order.
+            for (const message of data.toString().split(/\s+/).filter(Boolean)) {
+                console.log("[GDAutoDeafen] Received:", message);
 
-            if (message === "deafen") {
-                // Only deafen if Discord is not already deafened.
-                dispatchToWindows(`
-                    (() => {
-                        try {
-                            const store = Vencord.Webpack.findByProps("isSelfDeaf");
-                            if (store?.isSelfDeaf?.()) return;
-                        } catch (e) {}
-                        Vencord.Webpack.Common.FluxDispatcher.dispatch({ type: "AUDIO_TOGGLE_SELF_DEAF" });
-                        console.log("[GDAutoDeafen] Deafened");
-                    })()
-                `);
-            } else if (message === "undeafen") {
-                // Only undeafen if Discord is currently deafened.
-                dispatchToWindows(`
-                    (() => {
-                        try {
-                            const store = Vencord.Webpack.findByProps("isSelfDeaf");
-                            if (!store?.isSelfDeaf?.()) return;
-                        } catch (e) {}
-                        Vencord.Webpack.Common.FluxDispatcher.dispatch({ type: "AUDIO_TOGGLE_SELF_DEAF" });
-                        console.log("[GDAutoDeafen] Undeafened");
-                    })()
-                `);
+                if (message === "deafen") setDeafened(true);
+                else if (message === "undeafen") setDeafened(false);
             }
         });
 

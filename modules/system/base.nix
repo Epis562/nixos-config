@@ -11,6 +11,9 @@
         home-manager
         vm
         auto-upgrade
+        # Only declares the `v4l2loopback.devices` option; does nothing unless
+        # a feature adds a device.
+        v4l2loopback
       ];
 
       nix.settings = {

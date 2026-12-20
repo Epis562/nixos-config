@@ -23,6 +23,12 @@
     # Declarative Flatpak remotes/packages (services.flatpak.packages).
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
 
+    # Prebuilt nix-index database, for command-not-found and comma.
+    nix-index-database = {
+      url = "github:nix-community/nix-index-database";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     claude-desktop = {
       # repackages Anthropic's official Linux .deb
       url = "github:aaddrick/claude-desktop-debian";

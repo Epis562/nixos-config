@@ -99,11 +99,9 @@
             mode = "dark";
             source = "wallpaper";
             wallpaper_scheme = "m3-content";
-            templates.builtin_ids = [
-              "alacritty"
-              "btop"
-              "niri"
-            ];
+            # No "alacritty" or "niri": alacritty.toml is home-manager's (read-only)
+            # and niri's focus ring comes from the palette.
+            templates.builtin_ids = [ "btop" ];
           };
         };
       };

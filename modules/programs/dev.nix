@@ -6,9 +6,18 @@
     {
       imports = [ config.flake.modules.homeManager.git ];
 
+      # uv only uses the Nix python3 below: the Pythons it would download
+      # are generic Linux binaries that don't run on NixOS.
+      programs.uv = {
+        enable = true;
+        settings = {
+          python-downloads = "never";
+          python-preference = "only-system";
+        };
+      };
+
       home.packages = with pkgs; [
-        python3Minimal
-	uv
+        python3
         jetbrains.jdk
         maven
         gcc

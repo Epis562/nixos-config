@@ -9,11 +9,10 @@
           package = pkgs.gnome-themes-extra;
         };
         gtk3.extraConfig = {
-          gtk-application-prefer-dark-themes = true;
+          gtk-application-prefer-dark-theme = true;
         };
-        gtk4.extraConfig = {
-          gtk-application-prefer-dark-themes = true;
-        };
+        # No gtk4 equivalent: GTK 4 and libadwaita follow the dconf
+        # `color-scheme` below (libadwaita warns if this setting is used).
       };
 
       home.pointerCursor = {

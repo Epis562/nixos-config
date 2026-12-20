@@ -4,7 +4,7 @@
 
 {
   flake.modules.nixos.iriun =
-    { config, pkgs, lib, ... }:
+    { pkgs, lib, ... }:
     let
       iriunwebcam = pkgs.stdenv.mkDerivation rec {
         pname = "iriunwebcam";
@@ -52,15 +52,9 @@
     {
       environment.systemPackages = [ iriunwebcam ];
 
-      # Iriun writes into a v4l2loopback device labelled "Iriun Webcam".
-      # OBS's virtual camera (streaming.nix) also uses v4l2loopback with a
-      # single "OBS Cam" device, so replace its options with two devices:
-      # /dev/video1 for OBS and /dev/video2 for Iriun.
-      boot.extraModulePackages = [ config.boot.kernelPackages.v4l2loopback ];
-      boot.kernelModules = [ "v4l2loopback" ];
-      boot.extraModprobeConfig = lib.mkForce ''
-        options v4l2loopback devices=2 video_nr=1,2 card_label="OBS Cam,Iriun Webcam" exclusive_caps=1,1
-      '';
+      # Iriun writes into a v4l2loopback device labelled "Iriun Webcam"
+      # (/dev/video2; OBS's virtual camera is /dev/video1).
+      v4l2loopback.devices."Iriun Webcam".number = 2;
 
       # The phone is found over mDNS and connects on TCP 4699.
       services.avahi = {

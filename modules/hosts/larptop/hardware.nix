@@ -19,7 +19,8 @@
       fileSystems."/boot" = {
         device = "/dev/disk/by-uuid/1272-712E";
         fsType = "vfat";
-        options = [ "fmask=0022" "dmask=0022" ];
+        # Root-only, so the systemd-boot random seed isn't world-readable.
+        options = [ "fmask=0077" "dmask=0077" ];
       };
 
       swapDevices = [

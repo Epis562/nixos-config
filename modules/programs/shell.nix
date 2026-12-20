@@ -1,3 +1,5 @@
+{ inputs, ... }:
+
 {
   # Makes zsh available as a login shell; the actual config is home-manager's.
   flake.modules.nixos.shell = {
@@ -13,11 +15,18 @@
       rgb = hex: "38;2;" + lib.concatMapStringsSep ";" (i: toString (lib.fromHexString (builtins.substring i 2 hex))) [ 0 2 4 ];
     in
     {
+      imports = [ inputs.nix-index-database.homeModules.nix-index ];
+
       home.packages = with pkgs; [
         bat
         lsd
         btop
       ];
+
+      # Unknown commands suggest the package that provides them, from a
+      # prebuilt weekly index; `, foo` runs foo without installing it.
+      programs.nix-index.enable = true;
+      programs.nix-index-database.comma.enable = true;
 
       programs.direnv = {
         enable = true;
@@ -41,7 +50,6 @@
           plugins = [
             "git"
             "sudo"
-            "command-not-found"
           ];
         };
 
@@ -51,7 +59,6 @@
           lst = "lsd -l --tree";
           cat = "bat";
           nrsw = "sudo nixos-rebuild switch --flake .#$(hostname)";
-          up = "cd ${config.home.homeDirectory}/nixos-config/ && nix flake update && nrsw && reboot";
         };
       };
 

@@ -5,8 +5,9 @@
  */
 
 import definePlugin from "@utils/types";
-import { FluxDispatcher } from "@webpack/common";
 
+// The (un)deafening itself happens in native.ts, which runs the dispatch in
+// the Discord window whenever Geometry Dash sends a command.
 const Native = VencordNative.pluginHelpers.GDAutoDeafen as {
     startServer: () => void;
     stopServer: () => void;
@@ -21,10 +22,6 @@ export default definePlugin({
         try {
             Native.startServer();
             console.log("[GDAutoDeafen] Server started");
-
-            VencordNative.ipc.on("GDAutoDeafen_toggle", () => {
-                this.toggleDeafen();
-            });
         } catch (err) {
             console.error("[GDAutoDeafen] Failed to start server:", err);
         }
@@ -36,18 +33,6 @@ export default definePlugin({
             console.log("[GDAutoDeafen] Server stopped");
         } catch (err) {
             console.error("[GDAutoDeafen] Failed to stop server:", err);
-        }
-    },
-
-    toggleDeafen() {
-        try {
-            FluxDispatcher.dispatch({
-                type: "AUDIO_TOGGLE_SELF_DEAF"
-            });
-
-            console.log("[GDAutoDeafen] Toggled deafen");
-        } catch (err) {
-            console.error("[GDAutoDeafen] Failed to toggle deafen:", err);
         }
     }
 });

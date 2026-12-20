@@ -8,6 +8,8 @@
       useGlobalPkgs = true;
       useUserPackages = true;
       backupFileExtension = "backup";
+      # Replace an existing .backup instead of aborting activation.
+      overwriteBackup = true;
       sharedModules = [ config.flake.modules.homeManager.palette ];
     };
   };
