@@ -76,7 +76,7 @@
               },
 
               decoration = {
-                  rounding = 12,
+                  rounding = 0,
               },
 
               dwindle = {

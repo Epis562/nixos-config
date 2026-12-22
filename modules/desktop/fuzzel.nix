@@ -24,7 +24,7 @@
             border = "${p.accent}ff";
           };
           border = {
-            radius = 8;
+            radius = 0;
             width = 1;
           };
         };

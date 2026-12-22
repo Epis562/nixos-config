@@ -34,7 +34,7 @@
             compositor_blur = false;
             concave_edge_corners = false;
             margin_edge = 6;
-            radius = 20;
+            radius = 0;
             scale = 1.4;
             shadow = false;
             thickness = 40;
@@ -60,7 +60,7 @@
             clock = {
               capsule = true;
               capsule_fill = "tertiary";
-              capsule_radius = 6;
+              capsule_radius = 0;
               color = "on_secondary";
               format = "{:%d/%m/%y - %H:%M}";
             };

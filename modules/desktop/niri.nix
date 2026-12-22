@@ -95,11 +95,6 @@
         }
 
         window-rule {
-            geometry-corner-radius 12
-            clip-to-geometry true
-        }
-
-        window-rule {
             match app-id="firefox"
             default-column-width { proportion 0.8; }
         }
