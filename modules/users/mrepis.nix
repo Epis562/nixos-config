@@ -36,7 +36,7 @@
 
     programs.git.settings.user = {
       name = "epis";
-      email = "jesaispas2006@gmail.com";
+      email = "146198961+Epis562@users.noreply.github.com";
     };
 
     home.username = "mrepis";
