@@ -103,6 +103,7 @@ Each host keeps `nixos-generate-config`'s output untouched in `_hardware-configu
 ## Updates & CI
 
 * Every Sunday, a GitHub Action updates `flake.lock` in a PR, builds both hosts, pushes the results to the [epis-nixos](https://epis-nixos.cachix.org) Cachix cache and merges the PR once both builds succeed. Pushes to `main` are built and cached the same way.
+* To get an update without waiting for Sunday, run that workflow by hand with `nup`, for some inputs (`nup claude-desktop noctalia`) or all of them (`nup`). Once it has merged, `nrgh` switches to it right away (both are in `programs/shell.nix`).
 * Each machine checks GitHub daily (`system/auto-upgrade.nix`) and builds `main`, mostly downloading from the cache. The new system is only made the boot default, so it becomes active on the next reboot.
 * That also means a local change that was switched to with `nrsw` (`sudo nixos-rebuild switch` on this repo) but not pushed gets replaced on the next reboot after the daily upgrade, so push changes before rebooting.
 * A lint workflow checks formatting (`nix fmt`, nixfmt) and runs statix and deadnix on every push and PR. Run `nix fmt` before committing.

@@ -59,6 +59,12 @@
           if [[ "$(</proc/$PPID/comm)" == alacritty ]]; then
             fastfetch
           fi
+
+          # Runs the lock update on GitHub, for the given inputs or all of
+          # them: `nup claude-desktop`. A function, to take several names.
+          nup() {
+            gh workflow run update-dependencies --repo Epis562/nixos-config -f inputs="$*"
+          }
         '';
 
         oh-my-zsh = {
@@ -79,6 +85,8 @@
           cat = "bat";
           # Picks the config named after the hostname.
           nrsw = "sudo nixos-rebuild switch --flake ${config.home.homeDirectory}/nixos-config";
+          # Switches to what's on GitHub, once nup's run has merged.
+          nrgh = "sudo nixos-rebuild switch --refresh --flake github:Epis562/nixos-config";
         };
       };
 

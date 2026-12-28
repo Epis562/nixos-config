@@ -2,6 +2,10 @@ name: update-dependencies
 
 on:
   workflow_dispatch:
+    inputs:
+      inputs:
+        description: 'Flake inputs to update (space-separated, empty = all)'
+        default: ''
   schedule:
     - cron: '0 2 * * 0'
 
@@ -19,6 +23,8 @@ jobs:
       - uses: cachix/install-nix-action@v32
       - id: update
         uses: DeterminateSystems/update-flake-lock@v29
+        with:
+          inputs: ${{ inputs.inputs }}
 
   # PRs opened with GITHUB_TOKEN don't trigger other workflows, so the build
   # is called from here instead of on pull_request.
